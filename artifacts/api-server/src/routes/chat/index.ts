@@ -5,7 +5,8 @@ import { SendMessageBody } from "@workspace/api-zod";
 const router = Router();
 
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: "https://api.groq.com/openai/v1",
 });
 
 router.post("/chat/messages", async (req, res) => {
@@ -24,8 +25,8 @@ router.post("/chat/messages", async (req, res) => {
 
   try {
     const stream = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
-      max_completion_tokens: 8192,
+      model: "llama3-8b-8192",
+      max_tokens: 8192,
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
       stream: true,
     });
