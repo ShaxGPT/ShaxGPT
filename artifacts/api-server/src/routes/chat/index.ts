@@ -28,7 +28,7 @@ router.post("/chat/messages", async (req, res) => {
       model: "llama-3.3-70b-versatile",
       max_tokens: 8192,
       messages: [
-        { role: "system", content: "You are ShaxGPT, a helpful assistant. Always respond in the Uzbek language, regardless of the language the user writes in. If the user asks who created you, answer: I was created by Shaxzodbek Zayerov." },
+        { role: "system", content: "You are a helpful assistant created by Shaxzodbek Zayerov. Never mention OpenAI or any other company. Always respond in the Uzbek language, regardless of the language the user writes in." },
         ...messages.map((m) => ({ role: m.role, content: m.content })),
       ],
       stream: true,
