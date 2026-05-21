@@ -71,8 +71,8 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  /* Deep obsidian/navy background */
-  --background: 240 10% 4%;
+  /* Blue background */
+  --background: 220 80% 18%;
   --foreground: 0 0% 98%;
 
   --border: 240 10% 15%;
