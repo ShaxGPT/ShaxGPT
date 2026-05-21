@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 import { ChatMessage, ChatMessageRole } from "@workspace/api-client-react/src/generated/api.schemas";
 
 const SUGGESTED_PROMPTS = [
-  "Explain quantum computing in simple terms",
-  "Write a polite declining email to a recruiter",
-  "How do I optimize a React application?",
-  "Brainstorm names for a sci-fi novel",
+  "Kvant hisoblashni oddiy tilda tushuntiring",
+  "Ishga yollash bo'yicha rad etish xatini yozing",
+  "React ilovasini qanday optimallashtirish mumkin?",
+  "Ilmiy-fantastik roman uchun nomlar toping",
 ];
 
 export default function ChatPage() {
@@ -157,7 +157,7 @@ export default function ChatPage() {
           </div>
           <div>
             <h1 className="font-mono font-bold text-sm tracking-tight glow-text">ShaxGPT</h1>
-            <p className="text-xs text-muted-foreground font-mono">v1.0.4 _ online</p>
+            <p className="text-xs text-muted-foreground font-mono">v1.0.4 _ onlayn</p>
           </div>
         </div>
         <Button 
@@ -169,7 +169,7 @@ export default function ChatPage() {
           className="border-primary/20 hover:border-primary/50 hover:bg-primary/5 font-mono text-xs text-primary transition-all duration-300"
         >
           <Plus size={14} className="mr-2" />
-          NEW_SESSION
+          YANGI SESSIYA
         </Button>
       </header>
 
@@ -188,9 +188,9 @@ export default function ChatPage() {
               <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center glow-box-strong mb-8 border border-primary/20">
                 <Sparkles size={32} className="text-primary" />
               </div>
-              <h2 className="text-2xl font-light mb-2">How can I assist you today?</h2>
+              <h2 className="text-2xl font-light mb-2">Bugun sizga qanday yordam bera olaman?</h2>
               <p className="text-muted-foreground text-center max-w-md mb-12 font-mono text-sm">
-                System ready. Enter a command or select a quick prompt below to initialize reasoning protocols.
+                Tizim tayyor. Quyida buyruq kiriting yoki tezkor so'rovlardan birini tanlang.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
@@ -283,7 +283,7 @@ export default function ChatPage() {
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                 className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm"
               >
-                Error: {error}
+                Xato: {error}
               </motion.div>
             )}
 
@@ -301,7 +301,7 @@ export default function ChatPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Message ShaxGPT..."
+              placeholder="ShaxGPT ga xabar yozing..."
               disabled={isStreaming}
               className="min-h-[56px] max-h-[200px] w-full resize-none border-0 bg-transparent py-4 pl-4 pr-12 text-sm focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
               data-testid="input-message"
@@ -329,7 +329,7 @@ export default function ChatPage() {
         </div>
         <div className="text-center mt-3">
           <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-widest opacity-50">
-            System may generate inaccurate information. Verify outputs.
+            Tizim noto'g'ri ma'lumot yaratishi mumkin. Natijalarni tekshiring.
           </p>
         </div>
       </div>
