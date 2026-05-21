@@ -27,7 +27,10 @@ router.post("/chat/messages", async (req, res) => {
     const stream = await openai.chat.completions.create({
       model: "llama-3.3-70b-versatile",
       max_tokens: 8192,
-      messages: messages.map((m) => ({ role: m.role, content: m.content })),
+      messages: [
+        { role: "system", content: "You are ShaxGPT, a helpful assistant. Always respond in the Uzbek language, regardless of the language the user writes in." },
+        ...messages.map((m) => ({ role: m.role, content: m.content })),
+      ],
       stream: true,
     });
 
