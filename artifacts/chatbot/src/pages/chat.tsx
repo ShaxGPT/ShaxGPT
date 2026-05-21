@@ -156,7 +156,7 @@ export default function ChatPage() {
             <Terminal size={18} className="text-primary" />
           </div>
           <div>
-            <h1 className="font-mono font-bold text-sm tracking-tight glow-text">SYSTEM.AI</h1>
+            <h1 className="font-mono font-bold text-sm tracking-tight glow-text">ShaxGPT</h1>
             <p className="text-xs text-muted-foreground font-mono">v1.0.4 _ online</p>
           </div>
         </div>
@@ -301,7 +301,7 @@ export default function ChatPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Message SYSTEM.AI..."
+              placeholder="Message ShaxGPT..."
               disabled={isStreaming}
               className="min-h-[56px] max-h-[200px] w-full resize-none border-0 bg-transparent py-4 pl-4 pr-12 text-sm focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
               data-testid="input-message"
