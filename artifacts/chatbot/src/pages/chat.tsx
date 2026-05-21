@@ -4,9 +4,8 @@ import { Send, Terminal, Plus, ArrowUpRight, Sparkles, Loader2 } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { ChatMessage, ChatMessageRole } from "@workspace/api-client-react/src/generated/api.schemas";
+import { ChatMessage } from "@workspace/api-client-react/src/generated/api.schemas";
 
 const SUGGESTED_PROMPTS = [
   "Kvant hisoblashni oddiy tilda tushuntiring",
@@ -148,16 +147,16 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-background text-foreground overflow-hidden font-sans">
+    <div className="flex flex-col h-screen text-foreground overflow-hidden font-sans">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border/40 backdrop-blur-sm sticky top-0 z-10">
+      <header className="flex items-center justify-between px-6 py-4 glass border-x-0 border-t-0 border-b-border/40 sticky top-0 z-10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-md bg-primary/10 flex items-center justify-center glow-box text-primary">
-            <Terminal size={18} className="text-primary" />
+          <div className="w-8 h-8 rounded-full gradient-bg flex items-center justify-center animate-glow-pulse text-white">
+            <Sparkles size={16} className="text-white" />
           </div>
           <div>
-            <h1 className="font-mono font-bold text-sm tracking-tight glow-text">ShaxGPT</h1>
-            <p className="text-xs text-muted-foreground font-mono">v1.0.4 _ onlayn</p>
+            <h1 className="font-semibold text-[15px] tracking-tight gradient-text">ShaxGPT</h1>
+            <p className="text-[11px] text-muted-foreground font-mono">v1.0.4 _ onlayn</p>
           </div>
         </div>
         <Button 
@@ -166,45 +165,50 @@ export default function ChatPage() {
           onClick={clearChat}
           disabled={isStreaming}
           data-testid="button-new-chat"
-          className="border-primary/20 hover:border-primary/50 hover:bg-primary/5 font-mono text-xs text-primary transition-all duration-300"
+          className="glass hover:gradient-bg border-primary/40 hover:border-transparent text-primary hover:text-white font-mono text-xs transition-all duration-300 rounded-full px-5 h-8"
         >
-          <Plus size={14} className="mr-2" />
+          <Plus size={14} className="mr-1.5" />
           YANGI SESSIYA
         </Button>
       </header>
 
       {/* Main Chat Area */}
       <div className="flex-1 overflow-y-auto" ref={scrollAreaRef}>
-        <div className="max-w-3xl mx-auto w-full px-4 py-8 flex flex-col min-h-full">
+        <div className="max-w-3xl mx-auto w-full px-4 py-12 flex flex-col min-h-full">
           
           {/* Empty State */}
           {messages.length === 0 && (
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
               className="flex-1 flex flex-col items-center justify-center py-20"
             >
-              <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center glow-box-strong mb-8 border border-primary/20">
-                <Sparkles size={32} className="text-primary" />
-              </div>
-              <h2 className="text-2xl font-light mb-2">Bugun sizga qanday yordam bera olaman?</h2>
-              <p className="text-muted-foreground text-center max-w-md mb-12 font-mono text-sm">
+              <motion.div 
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="w-16 h-16 rounded-2xl glass-strong flex items-center justify-center mb-8 border border-primary/30 relative overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-primary/20 blur-xl"></div>
+                <Terminal size={28} className="text-primary relative z-10" />
+              </motion.div>
+              <h2 className="text-3xl font-light mb-3 gradient-text tracking-tight text-center">Bugun sizga qanday yordam bera olaman?</h2>
+              <p className="text-muted-foreground text-center max-w-md mb-12 font-mono text-[13px] opacity-80">
                 Tizim tayyor. Quyida buyruq kiriting yoki tezkor so'rovlardan birini tanlang.
               </p>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
                 {SUGGESTED_PROMPTS.map((prompt, i) => (
                   <motion.button
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + i * 0.1 }}
+                    transition={{ delay: 0.15 + i * 0.1, duration: 0.5, ease: "easeOut" }}
                     key={i}
                     onClick={() => handleSend(prompt)}
-                    className="p-4 rounded-xl border border-border bg-secondary/30 hover:bg-secondary hover:border-primary/40 text-left transition-all group flex items-start justify-between gap-4"
+                    className="p-5 rounded-2xl glass hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_30px_rgba(139,92,246,0.15)] text-left transition-all duration-300 group flex items-start justify-between gap-4"
                   >
-                    <span className="text-sm font-medium leading-relaxed">{prompt}</span>
-                    <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0 mt-0.5" />
+                    <span className="text-[14px] font-medium leading-relaxed text-foreground/90">{prompt}</span>
+                    <ArrowUpRight size={18} className="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0 mt-0.5" />
                   </motion.button>
                 ))}
               </div>
@@ -212,7 +216,7 @@ export default function ChatPage() {
           )}
 
           {/* Messages */}
-          <div className="flex flex-col gap-6 w-full">
+          <div className="flex flex-col gap-8 w-full pb-10">
             <AnimatePresence initial={false}>
               {messages.map((message, i) => {
                 const isUser = message.role === "user";
@@ -222,9 +226,9 @@ export default function ChatPage() {
                 return (
                   <motion.div
                     key={i}
-                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
                     className={cn(
                       "flex w-full group",
                       isUser ? "justify-end" : "justify-start"
@@ -238,22 +242,20 @@ export default function ChatPage() {
                       
                       {/* Avatar */}
                       <div className="flex-shrink-0 mt-1">
-                        <Avatar className={cn(
-                          "w-8 h-8 rounded-md border",
-                          isUser ? "border-border bg-secondary" : "border-primary/30 bg-primary/10 glow-box"
+                        <div className={cn(
+                          "w-7 h-7 rounded flex items-center justify-center font-mono text-[10px] tracking-wider",
+                          isUser ? "bg-secondary text-secondary-foreground border border-white/10" : "gradient-bg text-white shadow-[0_0_15px_rgba(139,92,246,0.3)]"
                         )}>
-                          <AvatarFallback className="font-mono text-xs bg-transparent">
-                            {isUser ? "USR" : "AI"}
-                          </AvatarFallback>
-                        </Avatar>
+                          {isUser ? "SIZ" : "AI"}
+                        </div>
                       </div>
 
                       {/* Message Bubble */}
                       <div className={cn(
-                        "rounded-2xl px-5 py-3.5 text-[15px] leading-relaxed relative",
+                        "px-5 py-4 text-[15px] leading-relaxed relative",
                         isUser 
-                          ? "bg-secondary text-foreground rounded-tr-sm border border-border" 
-                          : "bg-transparent text-foreground border border-transparent"
+                          ? "gradient-bg text-white rounded-2xl rounded-tr-sm shadow-[0_4px_20px_rgba(0,0,0,0.2)]" 
+                          : "glass rounded-2xl rounded-tl-sm text-foreground/95"
                       )}>
                         {message.content ? (
                           <div className="whitespace-pre-wrap font-sans">
@@ -264,10 +266,10 @@ export default function ChatPage() {
                           </div>
                         ) : (
                           isTyping ? (
-                            <div className="flex items-center h-6 gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                            <div className="flex items-center h-6 gap-1.5 px-2">
+                              <span className="w-2 h-2 rounded-full bg-primary/80 animate-bounce" style={{ animationDelay: '0ms' }} />
+                              <span className="w-2 h-2 rounded-full bg-primary/80 animate-bounce" style={{ animationDelay: '150ms' }} />
+                              <span className="w-2 h-2 rounded-full bg-primary/80 animate-bounce" style={{ animationDelay: '300ms' }} />
                             </div>
                           ) : null
                         )}
@@ -280,7 +282,7 @@ export default function ChatPage() {
 
             {error && (
               <motion.div 
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm"
               >
                 Xato: {error}
@@ -293,9 +295,9 @@ export default function ChatPage() {
       </div>
 
       {/* Input Area */}
-      <div className="p-4 bg-background/80 backdrop-blur-xl border-t border-border/40 pb-safe">
-        <div className="max-w-3xl mx-auto relative flex items-end gap-3">
-          <div className="relative flex-1 bg-secondary/50 border border-border rounded-xl focus-within:border-primary/50 focus-within:bg-secondary transition-all duration-300 shadow-sm focus-within:shadow-[0_0_15px_rgba(0,255,255,0.05)] group">
+      <div className="p-5 glass-strong border-t border-white/10 pb-safe relative z-20">
+        <div className="max-w-3xl mx-auto relative flex flex-col gap-3">
+          <div className="relative flex-1 glass rounded-2xl focus-within:border-primary/50 focus-within:bg-white/5 transition-all duration-300 group shadow-[0_8px_30px_rgba(0,0,0,0.2)] focus-within:shadow-[0_8px_30px_rgba(139,92,246,0.15)]">
             <Textarea
               ref={textareaRef}
               value={input}
@@ -303,34 +305,36 @@ export default function ChatPage() {
               onKeyDown={handleKeyDown}
               placeholder="ShaxGPT ga xabar yozing..."
               disabled={isStreaming}
-              className="min-h-[56px] max-h-[200px] w-full resize-none border-0 bg-transparent py-4 pl-4 pr-12 text-sm focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
+              className="min-h-[60px] max-h-[200px] w-full resize-none border-0 bg-transparent py-4 pl-5 pr-14 text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50 font-sans text-foreground/90 placeholder:text-muted-foreground/50"
               data-testid="input-message"
               rows={1}
             />
-            <Button
-              onClick={() => handleSend()}
-              disabled={!input.trim() || isStreaming}
-              size="icon"
-              data-testid="button-send"
-              className={cn(
-                "absolute right-2 bottom-2 h-10 w-10 rounded-lg transition-all duration-300",
-                input.trim() && !isStreaming
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90 glow-box"
-                  : "bg-secondary text-muted-foreground hover:bg-secondary hover:text-muted-foreground"
-              )}
-            >
-              {isStreaming ? (
-                <Loader2 size={18} className="animate-spin text-primary" />
-              ) : (
-                <Send size={18} className={cn(input.trim() && "translate-x-0.5 -translate-y-0.5 transition-transform")} />
-              )}
-            </Button>
+            <motion.div whileTap={{ scale: 0.95 }} className="absolute right-2 bottom-2">
+              <Button
+                onClick={() => handleSend()}
+                disabled={!input.trim() || isStreaming}
+                size="icon"
+                data-testid="button-send"
+                className={cn(
+                  "h-10 w-10 rounded-xl transition-all duration-300",
+                  input.trim() && !isStreaming
+                    ? "gradient-bg text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_25px_rgba(139,92,246,0.6)] hover:opacity-90"
+                    : "glass text-muted-foreground/50 hover:bg-transparent"
+                )}
+              >
+                {isStreaming ? (
+                  <Loader2 size={18} className="animate-spin text-white" />
+                ) : (
+                  <Send size={18} className={cn(input.trim() && "translate-x-0.5 -translate-y-0.5")} />
+                )}
+              </Button>
+            </motion.div>
           </div>
-        </div>
-        <div className="text-center mt-3">
-          <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-widest opacity-50">
-            Tizim noto'g'ri ma'lumot yaratishi mumkin. Natijalarni tekshiring.
-          </p>
+          <div className="text-center">
+            <p className="text-[11px] text-muted-foreground/50 font-mono tracking-wide">
+              Tizim noto'g'ri ma'lumot yaratishi mumkin. Natijalarni tekshiring.
+            </p>
+          </div>
         </div>
       </div>
     </div>
